@@ -113,7 +113,86 @@
       background-color: #EEF2FF;
       color: #1E1B4B;
     }
-  </style>
+  
+/* === UI/UX Pro Max Design System Polish === */
+:root {
+  --focus-ring: #4f46e5;
+}
+html, body {
+  overflow-x: clip;
+  -webkit-tap-highlight-color: transparent;
+}
+button, [role="button"], a {
+  cursor: pointer;
+  touch-action: manipulation;
+}
+button:focus-visible, [role="button"]:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible, a:focus-visible {
+  outline: 2.5px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+button:active:not(:disabled) {
+  transform: translateY(1px) scale(0.985);
+}
+.ui-svg {
+  display: inline-block;
+  vertical-align: -0.18em;
+  flex-shrink: 0;
+  pointer-events: none;
+}
+@media (max-width: 640px) {
+  .touch-btn, .btn-primary, .btn-light, .btn-parent {
+    min-height: 44px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+
+</style>
+
+<style id="v6-commercial-style">
+/* === v6.0 COMMERCIAL ZERO-SCROLL MOBILE EDITION (MILO'S MATH CRAFTER) === */
+body {
+  background: linear-gradient(180deg, #eef7f1 0%, #f0f9ff 100%) !important;
+  overscroll-behavior-y: none !important;
+  -webkit-tap-highlight-color: transparent !important;
+}
+header.safe-top-header {
+  padding: calc(env(safe-area-inset-top, 0px) + 6px) 12px 8px !important;
+  background: rgba(255,255,255,0.94) !important;
+  backdrop-filter: blur(12px) !important;
+  border-bottom: 2px solid #d1fae5 !important;
+  box-shadow: 0 3px 0 rgba(16,185,129,0.08) !important;
+}
+button {
+  border-radius: 14px !important;
+  font-weight: 800 !important;
+  transition: transform 0.1s ease, box-shadow 0.1s ease !important;
+}
+button:not(:disabled):active { transform: translateY(2px) !important; }
+.bg-emerald-600, .bg-green-600, .bg-emerald-500 {
+  background: linear-gradient(180deg, #65d60a, #58cc02) !important;
+  border-bottom: 4px solid #46a302 !important;
+}
+.bg-blue-600, .bg-sky-600, .bg-indigo-600 {
+  background: linear-gradient(180deg, #38bdf8, #1cb0f6) !important;
+  border-bottom: 4px solid #0e8bc7 !important;
+}
+@media (max-width: 640px) {
+  header.safe-top-header h1 { font-size: 0.98rem !important; }
+  header.safe-top-header p, header.safe-top-header .subtitle { display: none !important; }
+  main, .max-w-7xl { padding-left: 10px !important; padding-right: 10px !important; }
+  .p-6, .p-5 { padding: 12px !important; }
+  .gap-6, .gap-5 { gap: 10px !important; }
+  .mb-6, .mb-5 { margin-bottom: 10px !important; }
+}
+</style>
 </head>
 <body class="min-h-screen flex flex-col">
 
@@ -140,13 +219,12 @@
       <!-- Right Controls: Voice Toggle, Scratchpad Toggle, Emeralds, Cloud Settings -->
       <div class="flex items-center gap-2">
         <button id="btn-tts-toggle" type="button" onclick="toggleTtsAutoRead()" class="touch-btn bg-indigo-50 hover:bg-indigo-100 text-indigo-800 border border-indigo-200 font-bold text-xs sm:text-sm px-3 py-2 rounded-xl flex items-center gap-1.5">
-          <span id="tts-icon">🔊</span>
+          <span id="tts-icon" class="inline-flex items-center"><svg class="ui-svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg></span>
           <span id="tts-label">普通話: 開</span>
         </button>
 
         <button id="btn-scratchpad-toggle" type="button" onclick="toggleScratchpad()" class="touch-btn bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-200 font-bold text-xs sm:text-sm px-3 py-2 rounded-xl flex items-center gap-1.5">
-          <span>🎨</span>
-          <span>草稿板</span>
+          <span class="inline-flex items-center"><svg class="ui-svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg></span> <span>草稿板</span>
         </button>
 
         <div class="bg-emerald-50 border border-emerald-200 text-emerald-800 font-extrabold text-sm px-3 py-1.5 rounded-xl flex items-center gap-1">
@@ -181,7 +259,7 @@
             ⚖️ 盃賽直通車
           </span>
           <button id="btn-read-scenario" type="button" onclick="speakCurrentScenario()" class="touch-btn text-xs font-bold text-indigo-600 hover:text-indigo-800 bg-indigo-50 px-2.5 py-1 rounded-lg flex items-center gap-1">
-            <span>🔊</span> 朗讀題目
+            <span class="inline-flex items-center"><svg class="ui-svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg></span> 朗讀題目
           </button>
         </div>
 
@@ -243,8 +321,7 @@
 
         <!-- Direct Submit Button on the Left (No need to go through right-hand steps if Milo knows the answer!) -->
         <button id="btn-direct-submit" type="button" onclick="submitDirectAnswer()" class="touch-btn w-full bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-sm sm:text-base py-3 px-4 rounded-xl shadow flex items-center justify-center gap-2">
-          <span>✅</span>
-          <span>直接提交答案</span>
+          <span class="inline-flex items-center"><svg class="ui-svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span> <span>直接提交答案</span>
         </button>
         <div id="direct-submit-feedback" class="hidden mt-2 text-xs sm:text-sm font-bold rounded-xl p-2.5 text-center"></div>
       </div>
@@ -256,7 +333,7 @@
             <span>📜</span> 我的推理筆記
           </h3>
           <button id="btn-read-notes" type="button" onclick="speakMiloNotes()" class="touch-btn text-xs font-bold text-slate-600 hover:text-slate-900 bg-slate-100 px-2.5 py-1 rounded-lg">
-            🔊 朗讀我的推理
+            <svg class="ui-svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg> 朗讀我的推理
           </button>
         </div>
         <div id="reasoning-log-list" class="space-y-2 text-sm text-slate-700">
@@ -288,7 +365,7 @@
               💎 絕妙推理!!
             </span>
             <button id="btn-replay-feedback" type="button" onclick="speakLastFeedback()" class="touch-btn text-xs font-bold text-emerald-800 underline">
-              🔊 再聽一次教練點評
+              <svg class="ui-svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg> 再聽一次教練點評
             </button>
           </div>
           <p id="feedback-text" class="font-semibold leading-relaxed"></p>
@@ -307,7 +384,7 @@
               </div>
             </div>
             <button id="btn-speak-question" type="button" onclick="speakCoachQuestion()" class="touch-btn bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs px-3 py-2 rounded-xl flex items-center gap-1 shrink-0 shadow-sm">
-              <span>🔊</span> 朗讀問題
+              <span class="inline-flex items-center"><svg class="ui-svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg></span> 朗讀問題
             </button>
           </div>
 
@@ -336,14 +413,14 @@
             </button>
 
             <button id="btn-get-hint" type="button" onclick="requestSmartHint()" class="touch-btn bg-amber-100 hover:bg-amber-200 text-amber-900 font-extrabold text-sm py-3.5 px-4 rounded-2xl flex items-center gap-1.5">
-              <span>💡</span> 給我提示
+              <span class="inline-flex items-center"><svg class="ui-svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></svg></span> 給我提示
             </button>
           </div>
 
           <!-- Live Voice Recognition / Diagnostic Status Banner -->
           <div id="voice-status-banner" class="hidden rounded-xl border border-indigo-200 bg-indigo-50/90 px-3.5 py-2.5 text-xs sm:text-sm font-bold text-indigo-950 flex items-center justify-between gap-2">
             <span id="voice-status-text">🎙️ 準備收音...</span>
-            <button id="btn-close-voice-banner" type="button" onclick="hideVoiceStatusBanner()" class="touch-btn text-xs font-extrabold text-indigo-700 hover:text-indigo-950 px-2 py-0.5 rounded">✕</button>
+            <button id="btn-close-voice-banner" type="button" aria-label="關閉語音提示" onclick="hideVoiceStatusBanner()" class="touch-btn text-xs font-extrabold text-indigo-700 hover:text-indigo-950 px-2 py-1 rounded inline-flex items-center justify-center"><svg class="ui-svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
           </div>
 
           <!-- 2. One-Tap Thought Chips (思維積木 — 點擊直接組句) -->
@@ -361,7 +438,7 @@
             <div class="flex items-center justify-between mb-1.5 px-1">
               <span class="text-xs font-bold text-slate-600">🔢 快速數字與推理詞鍵盤</span>
               <button id="btn-clear-input" type="button" onclick="clearStudentInput()" class="touch-btn text-xs font-bold text-rose-600 hover:text-rose-800 px-2 py-0.5 rounded">
-                🗑️ 清空內容
+                <svg class="ui-svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg> 清空內容
               </button>
             </div>
             <div id="math-keypad" class="grid grid-cols-9 sm:grid-cols-9 gap-1.5">
@@ -400,8 +477,7 @@
             </span>
             <div class="flex items-center gap-2 ml-auto">
               <button id="btn-submit-step" type="button" onclick="submitCurrentStep()" class="touch-btn bg-emerald-600 hover:bg-emerald-700 text-white font-black text-base py-3.5 px-6 rounded-2xl shadow-md flex items-center gap-2">
-                <span>✅</span>
-                <span id="submit-btn-label">提交這一步推理</span>
+                <span class="inline-flex items-center"><svg class="ui-svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span> <span id="submit-btn-label">提交這一步推理</span>
               </button>
             </div>
           </div>
@@ -425,7 +501,7 @@
               🧽 橡皮擦
             </button>
             <button type="button" onclick="clearScratchpad()" class="touch-btn bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-bold px-2.5 py-1.5 rounded-lg border border-rose-200">
-              🗑️ 清空畫布
+              <svg class="ui-svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg> 清空畫布
             </button>
           </div>
         </div>
@@ -469,7 +545,7 @@
         <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-2">
           <div class="flex items-center justify-between">
             <div class="font-extrabold text-sm text-indigo-900">🦉 貓頭鷹教練的總結：</div>
-            <button id="btn-speak-summary" type="button" onclick="speakReviewSummary()" class="touch-btn text-xs font-bold text-indigo-700 underline">🔊 朗讀總評</button>
+            <button id="btn-speak-summary" type="button" onclick="speakReviewSummary()" class="touch-btn text-xs font-bold text-indigo-700 underline"><svg class="ui-svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg> 朗讀總評</button>
           </div>
           <p id="review-coach-summary" class="text-sm sm:text-base font-bold text-slate-800 leading-relaxed"></p>
           <div class="pt-2 border-t border-slate-200 text-xs sm:text-sm text-slate-700">
@@ -501,7 +577,7 @@
           <p class="text-xs text-slate-500">連接雲端代理，自動儲存進度至試算表與更新題庫</p>
         </div>
         <button id="btn-close-parent-modal" type="button" onclick="closeParentModal()" class="touch-btn bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-sm px-3 py-1.5 rounded-xl">
-          ✕ 關閉
+          <svg class="ui-svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg> 關閉
         </button>
       </div>
 
@@ -541,26 +617,26 @@
             💾 儲存並同步雲端設定
           </button>
           <button id="btn-sync-questions" type="button" onclick="syncQuestionsFromDrive()" class="touch-btn bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm px-4 py-2.5 rounded-xl">
-            🔄 從雲端載入最新題庫
+            <svg class="ui-svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg> 從雲端載入最新題庫
           </button>
           <button id="btn-generate-cloud-level" type="button" onclick="requestCloudNewLevel()" class="touch-btn bg-amber-500 hover:bg-amber-600 text-white font-bold text-xs sm:text-sm px-4 py-2.5 rounded-xl">
-            ✨ 自動生成新關卡並存入雲端
+            <svg class="ui-svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3L12 3Z"/></svg> 自動生成新關卡並存入雲端
           </button>
           <button id="btn-test-log-session" type="button" onclick="addMockTestSession()" class="touch-btn bg-blue-50 hover:bg-blue-100 text-blue-800 border border-blue-200 font-bold text-xs sm:text-sm px-3.5 py-2.5 rounded-xl" title="立即新增一筆測試練習紀錄並同步至 Google Sheet">
             🧪 測試新增一筆練習紀錄
           </button>
           <button id="btn-export-csv" type="button" onclick="exportLogsCsv()" class="touch-btn bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs sm:text-sm px-3 py-2.5 rounded-xl border border-slate-300">
-            📥 匯出進度表格
+            <svg class="ui-svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> 匯出進度表格
           </button>
           <button id="btn-reset-logs" type="button" onclick="resetLocalProgress()" class="touch-btn bg-rose-50 hover:bg-rose-100 text-rose-700 font-bold text-xs sm:text-sm px-3 py-2.5 rounded-xl border border-rose-200 ml-auto">
-            🗑️ 重設本機紀錄
+            <svg class="ui-svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg> 重設本機紀錄
           </button>
         </div>
 
         <!-- In-Modal Cloud Action Status Banner -->
         <div id="modal-cloud-status" class="hidden rounded-xl border border-indigo-200 bg-indigo-50/90 p-3 text-xs sm:text-sm font-bold text-indigo-950 flex items-center justify-between">
           <span id="modal-cloud-status-text">⏳ 正在處理中...</span>
-          <button type="button" onclick="document.getElementById('modal-cloud-status').classList.add('hidden')" class="touch-btn text-xs font-black text-indigo-700 hover:text-indigo-950 px-1">✕</button>
+          <button type="button" aria-label="關閉狀態通知" onclick="document.getElementById('modal-cloud-status').classList.add('hidden')" class="touch-btn text-xs font-black text-indigo-700 hover:text-indigo-950 px-1.5 py-1 inline-flex items-center justify-center"><svg class="ui-svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
         </div>
 
         <!-- Hidden Parent-Only Assessment Table -->
@@ -1967,12 +2043,12 @@
       var icon = document.getElementById("tts-icon");
       var label = document.getElementById("tts-label");
       if (appState.ttsEnabled) {
-        icon.textContent = "🔊";
+        icon.innerHTML = '<svg class="ui-svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>';
         label.textContent = "普通話: 開";
         showToast("已開啟普通話朗讀與逐詞高亮（點擊🔊或💡即可朗讀）", "🔊");
       } else {
         cancelSpeech();
-        icon.textContent = "🔇";
+        icon.innerHTML = '<svg class="ui-svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>';
         label.textContent = "普通話: 關";
         showToast("已關閉自動朗讀（仍可點擊朗讀按鈕）", "🔇");
       }
@@ -3588,7 +3664,7 @@
       var ttsIcon = document.getElementById("tts-icon");
       var ttsLabel = document.getElementById("tts-label");
       if (ttsIcon && ttsLabel) {
-        ttsIcon.textContent = appState.ttsEnabled ? "🔊" : "🔇";
+        ttsIcon.innerHTML = appState.ttsEnabled ? '<svg class="ui-svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>' : '<svg class="ui-svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>';
         ttsLabel.textContent = appState.ttsEnabled ? "普通話: 開" : "普通話: 關";
       }
 
@@ -3616,5 +3692,49 @@
       }
     };
   </script>
+
+<script id="v6-commercial-sfx">
+(function() {
+  if (window.__v6CommercialReady) return;
+  window.__v6CommercialReady = true;
+  var _actx = null;
+  function getCtx() {
+    if (!_actx) {
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if (AC) _actx = new AC();
+    }
+    if (_actx && _actx.state === 'suspended') { try { _actx.resume(); } catch(_) {} }
+    return _actx;
+  }
+  window.playV6Sfx = function(type) {
+    try {
+      var ctx = getCtx();
+      if (!ctx) return;
+      var now = ctx.currentTime;
+      var notes = type === 'win' ? [523.25, 659.25, 783.99, 1046.5]
+                : type === 'wrong' ? [260, 210]
+                : type === 'tap' ? [620]
+                : [587.33, 880];
+      notes.forEach(function(freq, i) {
+        var osc = ctx.createOscillator();
+        var gain = ctx.createGain();
+        osc.type = type === 'wrong' ? 'triangle' : 'sine';
+        osc.frequency.setValueAtTime(freq, now + i * 0.085);
+        gain.gain.setValueAtTime(0.001, now + i * 0.085);
+        gain.gain.exponentialRampToValueAtTime(type === 'tap' ? 0.06 : 0.14, now + i * 0.085 + 0.015);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.085 + (type === 'tap' ? 0.07 : 0.22));
+        osc.connect(gain); gain.connect(ctx.destination);
+        osc.start(now + i * 0.085);
+        osc.stop(now + i * 0.085 + 0.26);
+      });
+    } catch (_) {}
+  };
+  document.addEventListener('click', function(e) {
+    var btn = e.target && e.target.closest ? e.target.closest('button, .btn, .tab-btn') : null;
+    if (btn && !btn.disabled) window.playV6Sfx('tap');
+  }, { passive: true });
+})();
+</script>
+
 </body>
 </html>
